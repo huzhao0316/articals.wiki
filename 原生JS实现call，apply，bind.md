@@ -101,14 +101,73 @@
 ### Bind
 > Bind方法会返回一个新的方法，在调用时设置this为指定的参数，并在调用新函数时，将给定的参数列表作为原函数的参数列表的前若干项。
 
-    var module = {
-      x: 42,
-      getX: function() {
-        return this.x;
+    var a = {
+    b: function() {
+      var func = function() {
+        console.log(this.c);
       }
+      func();
+    },
+    c: 'hello'
+   }
+   
+   a.b(); // undefined 这里的this指向的是全局作用域
+   console.log(a.c); // hello
+
+要在func中访问c值，不使用bind我们一般会这样处理，在函数外层临时存储this：
+> 
+      var a = {
+       b: function() {
+         var _this = this; // 通过赋值的方式将this赋值给_this
+         var func = function() {
+           console.log(_this.c);
+         }
+         func();
+       },
+       c: 'hello'
+     }
+
+      a.b(); // hello
+      console.log(a.c); // hello
+
+使用bind方法后：
+> 
+    var a = {
+       b: function() {
+         var func = function() {
+           console.log(this.c);
+         }.bind(this);//绑定外层this
+         func();
+       },
+       c: 'hello'
+     }
+
+     a.b(); // hello
+     console.log(a.c); // hello
+
+### 原生js实现bind
+> 
+    Function.prototype.myBind=function(context){
+     var self=this;//保存原函数引用
+     var args=Array.prototype.slice.call(arguments,1);//原函数参数
+     return function(){
+       var tempArgs=Array.prototype.slice.call(arguments);//返回函数的参数
+       var newArgs=args.concat(tempArgs);
+       self.apply(context,newArgs);//修改this指向context
+     }
     }
 
-    var unboundGetX = module.getX;
-    console.log(unboundGetX()); //undefined，因为this指向了window
-    var boundGetX = unboundGetX.bind(module);
-    console.log(boundGetX());//42
+    var obj={
+       value:"123",
+       getValue:function(name,age,adrress){
+         console.log(this.value)
+         console.log(name)
+         console.log(age)
+         console.log(adrress)
+       }
+    }
+
+    var obj2={
+      value:"456"
+    }
+obj.getValue.myBind(obj2,"hello",2)("wuhan")
