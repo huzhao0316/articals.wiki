@@ -149,4 +149,15 @@ setInterval 在 JavaScript 中是经常被使用的。大多数提供观察者�
 renderer所代表的对象在未来可能被移除，让部分interval 处理器中代码变得不再被需要。然而，这个处理器不能够被收集因为interval依然活跃的（这个interval需要被停止从而表面这种情况）。如果这个interval处理器不能够被收集，那么它的依赖也不能够被收集。这意味这存储大量数据的severData也不能够被收集。
 
 > **3. 闭包**
-闭包的特性是内部函数能够访问外部函数。
+闭包的特性是内部函数能够访问外部函数的作用域。
+> 
+    var sayName = function(){
+      var name = 'jozo';
+      return function(){
+        alert(name);
+      }
+    };
+    var say = sayName(); 
+    say();
+
+sayName返回了一个匿名函数，该函数又引用了sayName的局部变量name，sayName 调用后变量name应该被回收，但是由于say继续引用，导致无法回收。
