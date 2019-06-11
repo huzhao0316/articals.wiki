@@ -93,6 +93,7 @@ WebIMconfig.js可以完整的复制到你的项目中，但是webIM.js需要修�
     }
 
 **历史消息记录**
+
 IM是即时通讯，刷新页面获取切换好友的时候消息就没了，参考官方demo，采用indexDB浏览器本地数据库实现聊天记录的保存和获取。用到了dexie.js，一款强大的操作indexDB插件，非常好用。[https://www.npmjs.com/package/dexie](https://www.npmjs.com/package/dexie)
 
 > 
