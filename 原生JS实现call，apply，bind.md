@@ -33,11 +33,11 @@
 
 ### 开始实现
 > 
-   Function.prototype.mycall=function(context){
-       context.fn=this;
-       context.fn();
-       delete context.fn;
-   }
+     Function.prototype.mycall=function(context){
+         context.fn=this;
+         context.fn();
+         delete context.fn;
+     }
 
 测试一下：
 > 
