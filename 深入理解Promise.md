@@ -95,7 +95,7 @@ finally() 方法返回一个Promise。在promise结束时，无论结果是fulfi
 
 > Promise.prototype.then()
 
-then() 方法返回一个  Promise 。它最多需要有两个参数：Promise 的成功和失败情况的回调函数。
+then() 方法返回一个新的Promise 。它最多需要有两个参数：Promise 的成功和失败情况的回调函数。
 
 > 
     p.then(onFulfilled, onRejected);
@@ -113,3 +113,21 @@ then() 方法返回一个  Promise 。它最多需要有两个参数：Promise �
 **onRejected**
 
 当Promise变成拒绝状态（rejection ）时，该参数作为回调函数被调用。该函数有一个参数,，即拒绝的原因（the rejection reason）。
+
+### 延伸的几个问题
+1、Promise在任务队列中属于macrotask还是microtask？
+先看一段代码：
+> 
+      setTimeout(function () {
+        console.log('setTimeout');
+      }, 0);
+
+      Promise.resolve().then(function () {
+          console.log('promise1');
+      }).then(function () {
+          console.log('promise2');
+      });
+面试官似乎很喜欢考这种问题，这段代码的结果是：promise1，promise2,setTimeout。为什么？。在执行任务队列时，JS 引擎会将所有任务按照类别分到两个队列中，首先在 macrotask 的队列（也叫 task queue）中取出第一个任务，执行完毕后取出 microtask 队列中的所有任务顺序执行；之后再取 macrotask 任务，周而复始，直至两个队列的任务都取完。Promise属于microtask，setTimeout属于macrotask，所以先执行的promise。
+
+
+
