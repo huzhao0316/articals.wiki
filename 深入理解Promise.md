@@ -106,6 +106,8 @@ then() 方法返回一个  Promise 。它最多需要有两个参数：Promise �
     });
 
 **onFulfilled**
+
 当Promise变成接受状态（fulfillment）时，该参数作为回调函数被调用。该函数有一个参数，即接受的最终结果（the fulfillment  value）。如果传入的 onFulfilled 参数类型不是函数，则会在内部被替换为(x) => x ，即原样返回 promise 最终结果的函数。
 **onRejected**
+
 当Promise变成拒绝状态（rejection ）时，该参数作为回调函数被调用。该函数有一个参数,，即拒绝的原因（the rejection reason）。
